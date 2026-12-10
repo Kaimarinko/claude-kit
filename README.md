@@ -30,7 +30,8 @@ rebuilds that on its own. What it doesn't build:
 | `voice/load-voice-profile.sh` | Hook that injects the whole profile when a prompt asks for audience-facing writing. |
 | `skills/create-voice-profile` | Builds or refreshes a voice profile from writing samples. |
 | `skills/memory-dream-check` | Quarterly audit: checks every memory note against later transcripts and files, proposes fixes by tier, applies only what's approved. |
-| `skills/claude-consolidate` | For a machine already in use: maps all existing Claude structure (rules, memory, skills, hooks, automation), who owns each piece, and proposes where each belongs. Phase 1 is read-only; changes are applied item by item with approval. |
+| `skills/claude-consolidate` | For a machine already in use: maps all existing Claude structure (rules, memory, skills, hooks, automation), who owns each piece, and proposes where each belongs. Phase 1 is read-only; phase 2 applies what you pick (or change), one previewed, undoable run at a time. |
+| `upkeep/claude-kit-apply.py` | Phase 2 engine: applies only the proposals the user approved, after a preview, with a backup; refuses team repos, plugins and caches; `--undo` puts a whole run back; remembers skipped items so they aren't re-proposed. |
 | `upkeep/claude-kit-inventory.py` | The read-only inventory behind it, also usable alone as a health check (`claude-kit-inventory`). |
 | `skills/reviewer-check` | Builds a judgment profile of a manager from their real feedback on my drafts, then reviews drafts the way they would. Profiles stay at the company (`~/.config/claude-kit/reviewers/`). |
 | `methods/route-note-template.md` | The five-part note to write after any data investigation: grain, join path, trap, reconciliation, provenance. |

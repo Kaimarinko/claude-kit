@@ -77,6 +77,7 @@ link() {  # target linkpath
 link "$KIT_DIR/upkeep/claude-kit-check-memory-index.sh" "$HOME/.local/bin/claude-kit-check-memory-index.sh"
 link "$KIT_DIR/upkeep/claude-kit-backup-transcripts.sh" "$HOME/.local/bin/claude-kit-backup-transcripts.sh"
 link "$KIT_DIR/upkeep/claude-kit-inventory.py" "$HOME/.local/bin/claude-kit-inventory"
+link "$KIT_DIR/upkeep/claude-kit-apply.py" "$HOME/.local/bin/claude-kit-apply"
 link "$KIT_DIR/voice/load-voice-profile.sh" "$HOME/.claude/hooks/claude-kit-load-voice-profile.sh"
 
 # ---------------------------------------------------------------- 3. skills

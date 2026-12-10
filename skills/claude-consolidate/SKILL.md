@@ -1,9 +1,9 @@
 ---
 name: claude-consolidate
-description: Use when the user wants their existing Claude Code setup reviewed and tidied under the claude-kit structure - "consolidate my Claude setup", "audit my Claude structure", "what's misplaced in my CLAUDE.md / memory / skills", "health check my Claude setup", or after installing claude-kit on a machine that was already in use. Phase 1 only - a read-only inventory and a placement report. Changes nothing.
+description: Use when the user wants their existing Claude Code setup reviewed and tidied under the claude-kit structure - "consolidate my Claude setup", "audit my Claude structure", "what's misplaced in my CLAUDE.md / memory / skills", "health check my Claude setup", or after installing claude-kit on a machine that was already in use. Phase 1 is a read-only inventory and placement report; phase 2 applies only the proposals the user picks (or changes), with a preview, a backup and undo - "apply the consolidation proposals", "apply number 3", "undo the consolidation".
 ---
 
-# Claude consolidate (phase 1: inventory and placement report)
+# Claude consolidate
 
 Existing Claude setups grow by accident: a hard rule ends up in a memory note
 that only loads when recalled, a 40-line procedure sits in CLAUDE.md costing
@@ -15,9 +15,13 @@ where each thing belongs.
 (global vs project, per-folder memory). It only proposes moving an item to the
 right *kind* of home.
 
-**Phase 1 changes nothing.** It ends in a report. Applying changes is phase 2,
-done item by item with the user's approval (the dream-check apply procedure:
-backup, exact-match edits, lint, mark the report).
+Two phases:
+- **Phase 1** (sections 1 to 3 below) changes nothing. It ends in a report.
+- **Phase 2** applies what the user decides, item by item: apply, skip, change
+  it, or later. Load `references/apply.md` when the user wants to act on a
+  report, or to undo a previous run. All file changes go through
+  `claude-kit-apply`, which previews, backs up, refuses anything that isn't the
+  user's, and can undo a whole run.
 
 ## 1. Run the inventory
 
@@ -43,6 +47,10 @@ claude.ai sync) are listed, never edited: changes there go to their owner, or
 in the Cowork case, as a patch the user pastes into claude.ai.
 
 ## 2. Placement review (judgment)
+
+Read the decision history first (`claude-kit-apply --decisions`): don't
+re-propose anything the user skipped; list it under "Previously declined" with
+their reason. Deferred items come back as normal proposals, marked as such.
 
 Read the user's own items (global and project CLAUDE.md, each non-scratch
 memory folder's notes, their skills' descriptions) and test each against:
@@ -91,9 +99,12 @@ next to it:
 2. **Proposals**, grouped and numbered, highest value first:
    - Move (wrong kind of home), Merge (duplicates), Re-file, Archive/delete,
      Fix (dead paths, broken links), Skill copies, Kit candidates.
-   - Each: item, current place, proposed place, reason, effort (S/M/L).
+   - Each: item, current place, proposed place, reason, effort (S/M/L), and a
+     stable key in brackets, `<kind>:<main file stem>` (e.g.
+     `[refile:project_x]`), which phase 2 uses to remember decisions.
 3. **Not touched**: shared, plugin and cache items, with any issue worth
    raising with their owner.
 4. **Leave as is**: a short list, so the user sees what was reviewed.
 
-Then stop and ask which proposals to apply. Don't apply anything in phase 1.
+Then stop and ask what the user wants to do with them. Don't apply anything in
+phase 1; phase 2 starts only when they choose.

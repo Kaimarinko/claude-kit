@@ -1,0 +1,26 @@
+# claude-kit blocklist: copy to ~/.config/claude-kit/blocked-terms.txt
+# This file stays OUTSIDE the repo. The guard refuses any commit that adds
+# one of these terms, so employer material can't drift into the kit.
+#
+# One term per line, case-insensitive.
+#   Term     = whole-word match
+#   term*    = prefix match (catches term_table, TermCorp)
+#
+# Fill in for each employer. Replace the whole list when you change jobs,
+# and keep the old company's names in it for a while: old habits leak.
+
+# Employer and its products
+Example Corp
+examplecorp*
+
+# Customers and partners (pull from your account folders / CRM)
+Customer One
+Customer Two
+
+# Colleagues (first names that are also words need care: skip them or
+# accept the odd false positive)
+Firstname Lastname
+
+# Internal systems, schemas and ids
+internal_schema*
+your-username

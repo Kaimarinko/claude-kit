@@ -1,0 +1,5 @@
+#!/bin/sh
+# claude-kit pre-commit hook: refuse commits that add employer-specific terms.
+# Installed into .git/hooks/pre-commit by install.sh.
+repo=$(git rev-parse --show-toplevel) || exit 1
+exec python3 -I "$repo/guard/check_terms.py" --staged

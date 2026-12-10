@@ -30,6 +30,8 @@ rebuilds that on its own. What it doesn't build:
 | `voice/load-voice-profile.sh` | Hook that injects the whole profile when a prompt asks for audience-facing writing. |
 | `skills/create-voice-profile` | Builds or refreshes a voice profile from writing samples. |
 | `skills/memory-dream-check` | Quarterly audit: checks every memory note against later transcripts and files, proposes fixes by tier, applies only what's approved. |
+| `skills/claude-consolidate` | For a machine already in use: maps all existing Claude structure (rules, memory, skills, hooks, automation), who owns each piece, and proposes where each belongs. Phase 1 is read-only; changes are applied item by item with approval. |
+| `upkeep/claude-kit-inventory.py` | The read-only inventory behind it, also usable alone as a health check (`claude-kit-inventory`). |
 | `skills/reviewer-check` | Builds a judgment profile of a manager from their real feedback on my drafts, then reviews drafts the way they would. Profiles stay at the company (`~/.config/claude-kit/reviewers/`). |
 | `methods/route-note-template.md` | The five-part note to write after any data investigation: grain, join path, trap, reconciliation, provenance. |
 | `upkeep/claude-kit-check-memory-index.sh` | SessionStart lint: orphan files, dead index lines, broken `[[links]]`, name/description/type in frontmatter. Silent when clean. |
@@ -60,9 +62,11 @@ whole repo any time with `python3 guard/check_terms.py --all`.
    in it too.
 3. Add a line about the work to the top of `~/.claude/CLAUDE.md`, and any
    company-specific rules (id types, data stack) under Data work.
-4. After a month or two of writing in the new role, run `/create-voice-profile`
+4. If the machine was already used with Claude, run `/claude-consolidate`
+   for a placement report on what's already there before adding more.
+5. After a month or two of writing in the new role, run `/create-voice-profile`
    to refresh the voice profile's calibration examples.
-5. After two or three months of a manager's feedback, build their profile with
+6. After two or three months of a manager's feedback, build their profile with
    `/reviewer-check`.
 
 Company-specific skills (queries against their warehouse, their CRM workflows)

@@ -11,3 +11,5 @@
 - [Numbers computed and verified](feedback_numbers_computed_and_verified.md) — Every number shown to the owner is computed by a query or script (no mental arithmetic), and the final table as written is checked against the output before it is shown
 - [Skill maintenance](feedback_skill_maintenance.md) — Heuristics for keeping Claude skills lean and safe to edit: line targets, redundancy checks, progressive disclosure, guardrail preservation, backups, and the $<digit> placeholder trap
 - [Work within customer parameters](feedback_work_within_customer_parameters.md) — For customer data asks, filter on what our data shows under the customer's own declared conventions; don't compensate for their configuration errors unless asked, flag the undercount instead
+- [Skills repo branch trap](feedback_skills_repo_branch_trap.md) — A skills repo symlinked into ~/.claude/skills runs whatever branch the clone has checked out; switch back to main after pushing a skill branch
+- [Unused productivity systems](feedback_unused_productivity_systems.md) — Two working personal task systems went unused; before building a third, find out why the existing list isn't opened

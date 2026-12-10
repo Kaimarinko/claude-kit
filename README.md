@@ -37,7 +37,7 @@ rebuilds that on its own. What it doesn't build:
 | `methods/route-note-template.md` | The five-part note to write after any data investigation: grain, join path, trap, reconciliation, provenance. |
 | `upkeep/claude-kit-check-memory-index.sh` | SessionStart lint: orphan files, dead index lines, broken `[[links]]`, name/description/type in frontmatter. Silent when clean. |
 | `upkeep/claude-kit-backup-transcripts.sh` | Daily hardlinked snapshots of transcripts and memory (memory is machine-local and transcripts expire). |
-| `guard/` | Pre-commit check that refuses employer-specific terms. |
+| `guard/` | Pre-commit check that refuses employer-specific terms. `check_terms.py --history` scans every past commit (identities, messages, file names, added lines) before a repo goes public. |
 
 ## The one rule
 

@@ -15,6 +15,10 @@ Modes:
     check_terms.py --staged    lines being added in the current git commit
                                (what the pre-commit hook runs)
     check_terms.py --all       every tracked or untracked-but-not-ignored file
+    check_terms.py --history   every commit: author and committer identities,
+                               messages, file names and added lines. Run before
+                               making a repo public: a term deleted later is
+                               still readable in history.
     check_terms.py FILE...     just these files
 
 Exit 1 with a report when anything matches, 0 when clean. If the blocklist is
@@ -72,20 +76,42 @@ def staged_lines():
             yield current, line_no, line[1:]
             line_no += 1
     for name in git("diff", "--cached", "--name-only", "--diff-filter=ACR").splitlines():
-        yield name, 0, name  # file names can leak too
+        yield f"{name} (file name)", 0, name  # file names can leak too
 
 
 def file_lines(paths):
     for path in paths:
         if path in SKIP_FILES or not os.path.isfile(path):
             continue
-        yield path, 0, path
+        yield f"{path} (file name)", 0, path
         try:
             with open(path, encoding="utf-8") as fh:
                 for i, text in enumerate(fh, 1):
                     yield path, i, text.rstrip("\n")
         except UnicodeDecodeError:
             continue
+
+
+def history_lines():
+    """Yield (where, 0, text) for identities, messages, file names and added lines in all history."""
+    for row in git("log", "--all", "--format=%h%x09%an <%ae>%x09%cn <%ce>").splitlines():
+        sha, author, committer = row.split("\t")
+        yield f"{sha} author", 0, author
+        yield f"{sha} committer", 0, committer
+    out = git("log", "--all", "-p", "--no-color", "--format=@@COMMIT %h%n%B")
+    sha, current, in_diff = "", None, False
+    for line in out.splitlines():
+        if line.startswith("@@COMMIT "):
+            sha, current, in_diff = line[9:], None, False
+        elif line.startswith("diff --git "):
+            in_diff = True
+            current = line.split(" b/", 1)[1] if " b/" in line else None
+            if current and current not in SKIP_FILES:
+                yield f"{sha} file name", 0, current
+        elif not in_diff:
+            yield f"{sha} message", 0, line
+        elif line.startswith("+") and not line.startswith("+++") and current not in SKIP_FILES:
+            yield f"{sha} added {current}", 0, line[1:]
 
 
 def main(argv):
@@ -95,6 +121,8 @@ def main(argv):
     elif argv[:1] == ["--all"]:
         files = git("ls-files", "--cached", "--others", "--exclude-standard").splitlines()
         source = file_lines(files)
+    elif argv[:1] == ["--history"]:
+        source = history_lines()
     elif argv:
         source = file_lines(argv)
     else:
@@ -105,7 +133,7 @@ def main(argv):
         if path in SKIP_FILES:
             continue
         for m in pattern.finditer(text):
-            where = f"{path}:{no}" if no else f"{path} (file name)"
+            where = f"{path}:{no}" if no else path
             hits.append(f"  {where}: '{m.group(0)}'  in: {text.strip()[:120]}")
     if hits:
         print(f"claude-kit guard: {len(hits)} blocked term(s) found. Generalise these before committing:")

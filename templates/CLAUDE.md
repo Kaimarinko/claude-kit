@@ -11,10 +11,9 @@ deterministic, so it stays short.
 - Any communication going out under {{OWNER_NAME}}'s name (email, chat message,
   follow-up, reply, announcement, CRM note, PR comment) is drafted from
   `~/.claude/voice-profile.md`, applied **in full**.
-- Read the entire file. Partial or offset reads produce unusable drafts. A
-  UserPromptSubmit hook injects the complete profile on comms-shaped prompts;
-  if it fired, the profile is already in context. If it didn't and you are
-  drafting, read the file yourself, completely.
+- Read the entire file before drafting. Partial or offset reads produce
+  unusable drafts. A UserPromptSubmit hook gives a reminder on comms-shaped
+  prompts; if it didn't fire and you are drafting, read the file anyway.
 - Hard-check every draft against the profile's Anti-Patterns before returning
   it. No em dashes anywhere.
 - Pull openers, closers and transitions from the Snippet Library rather than

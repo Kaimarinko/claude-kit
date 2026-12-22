@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# claude-kit UserPromptSubmit hook: inject ~/.claude/voice-profile.md into context when the
+# claude-kit UserPromptSubmit hook: tell Claude to read ~/.claude/voice-profile.md when the
 # user's prompt looks like a request to DRAFT AUDIENCE-FACING PROSE.
 # Silent no-op otherwise.
 #
-# The full profile is injected deliberately — it does not work in fragments.
-# Cost is controlled by firing less often, not by injecting less.
+# This points at the file instead of injecting it. Claude Code cuts large hook
+# output to a 2 KB preview, so an injected profile never arrives whole, and it
+# does not work in fragments.
 #
 # Trigger model: intent verb + noun, where nouns are two tiers.
 #   Tier 1 — unambiguously comms. Verb + tier-1 noun is enough.
@@ -23,7 +24,7 @@ prompt=$(printf '%s' "$input" | jq -r '.prompt // ""' | tr '[:upper:]' '[:lower:
 
 # Automated turns (background-task notices, side-session events) are not the
 # user asking for prose, but their text can contain "write"/"report"/"message"
-# and fire the injection. Skip them.
+# and fire the reminder. Skip them.
 case "$prompt" in
   *"<task-notification>"*|*"[system notification"*|*"<side-sessions-event>"*|*"<ci-monitor-event>"*) exit 0 ;;
 esac
@@ -64,15 +65,10 @@ fi
 
 [ "$fire" -eq 1 ] || exit 0
 
-content=$(cat "$profile")
-jq -n --arg ctx "The user is asking you to draft written content for a human audience.
-
-Below is their COMPLETE voice profile — the entire file, not an excerpt. Use it in
-full: match the voice, tone and structure, and check the draft against the listed
-anti-patterns before returning it. Do not re-read the file with a partial or
-offset read; everything you need is here.
-
----
-$content" \
+jq -n --arg ctx "The user is probably asking you to draft written content for a human audience.
+If so, before drafting, read $profile with the Read tool: the whole
+file, no offset or limit, unless its full text is already in this conversation.
+Match its voice, tone and structure, and check the draft against its
+Anti-Patterns before returning it. If this is not a drafting request, ignore this." \
   '{hookSpecificOutput: {hookEventName: "UserPromptSubmit", additionalContext: $ctx}}'
 exit 0

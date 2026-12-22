@@ -27,7 +27,7 @@ rebuilds that on its own. What it doesn't build:
 | `templates/CLAUDE.md` | Operating rules: voice, data work, where things live, memory hygiene. Rules that must never be missed go here, not in memory (memory only loads when recalled). |
 | `lessons/` | 11 working lessons as starter `feedback_` memories, written without company examples. |
 | `voice/voice-profile.md` | My writing voice: registers, vocabulary, anti-patterns, snippets. Example details are placeholders. |
-| `voice/load-voice-profile.sh` | Hook that injects the whole profile when a prompt asks for audience-facing writing. |
+| `voice/load-voice-profile.sh` | Hook that tells Claude to read the whole profile when a prompt asks for audience-facing writing. |
 | `skills/create-voice-profile` | Builds or refreshes a voice profile from writing samples. |
 | `skills/memory-dream-check` | Quarterly audit: checks every memory note against later transcripts and files, proposes fixes by tier, applies only what's approved. |
 | `skills/claude-consolidate` | For a machine already in use: maps all existing Claude structure (rules, memory, skills, hooks, automation), who owns each piece, and proposes where each belongs. Phase 1 is read-only; phase 2 applies what you pick (or change), one previewed, undoable run at a time. |
